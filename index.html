@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>首页</title>
     <style>
-        /* 保持原有的所有样式 */
+        /* 完全保留原首页页样式，仅新增内容区域控制相关样式 */
         html, body {
             overflow-x: hidden;
             margin: 0;
@@ -51,6 +51,7 @@
             text-align: center;
             position: relative;
             transition: all 0.2s ease;
+            cursor: pointer;
         }
         .nav .normal-link::after{
             content: "";
@@ -188,6 +189,11 @@
         .dropdown-btn:hover::before {
             color: #922b00;
         }
+        /* 下拉按钮高亮样式（与其他导航键统一） */
+        .dropdown-btn.active {
+            color: #922b00;
+            background-color: rgba(230, 126, 34, 0.3);
+        }
         
         /* 下拉菜单样式 */
         .dropdown-menu {
@@ -215,6 +221,7 @@
             text-align: center;
             transition: all 0.2s;
             white-space: nowrap;
+            cursor: pointer;
         }
         .dropdown-item:hover {
             background-color: #f8f5f2;
@@ -239,8 +246,13 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            cursor: pointer;
         }
         .evidence-link:hover {
+            color: #922b00;
+            background-color: rgba(230, 126, 34, 0.3);
+        }
+        .evidence-link.active {
             color: #922b00;
             background-color: rgba(230, 126, 34, 0.3);
         }
@@ -322,8 +334,13 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            cursor: pointer;
         }
         .sub-link:hover {
+            color: #1a365d;
+            background-color: rgba(59, 130, 246, 0.2);
+        }
+        .sub-link.active {
             color: #1a365d;
             background-color: rgba(59, 130, 246, 0.2);
         }
@@ -337,6 +354,39 @@
             background-color: #6b7280;
         }
         .sub-link:last-child::after { display: none; }
+
+        /* 内容区域样式 */
+        .content-container {
+            width: 100%;
+            flex: 1;
+            padding: 30px 0; /* 与推荐书导航保持距离 */
+            box-sizing: border-box;
+        }
+        
+        /* 首页内容区域 */
+        .home-content {
+            display: block;
+        }
+        
+        /* PDF内容区域 */
+        .pdf-content {
+            display: none;
+            width: 1000px;
+            max-width: 90%;
+            height: 800px;
+            max-height: 90vh;
+            margin: 0 auto;
+            border: 2px solid red;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+        
+        .pdf-content iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
 
         /* 其他内容区域 */
         .img-row{
@@ -381,6 +431,7 @@
             width: 350px;
             height: 72px;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
         }
         .kuai img:hover{
             transform: translate(-3px, -3px) scale(1.02);
@@ -469,6 +520,12 @@
                 left: 5px;
                 font-size: 14px;
             }
+            .top{
+                height: 250px;
+            }
+            .pdf-content{
+                height: 500px;
+            }
         }
     </style>
 </head>
@@ -476,15 +533,15 @@
     <div class="main-content">
         <div class="top"> </div>
         
-        <!-- 首页导航栏 -->
+        <!-- 首页导航栏 - 4个导航键 -->
         <div class="nav">
-            <a href="#" class="normal-link active" id="homeNav">首页</a>
-            <a href="javascript:openPdf('pdf_school_notice.html')" class="normal-link">学校推荐公示</a>
-            <a href="javascript:openPdf('pdf_first_prize.html')" class="normal-link">成果获校级成果一等奖</a>
-            <a href="javascript:openPdf('pdf_topic.html')" class="normal-link">成果依托课题</a>
+            <div class="normal-link active" data-action="show-home" id="homeNav">首页</div>
+            <div class="normal-link" data-target="school-notice" data-pdf="file/file01.pdf">学校推荐公示</div>
+            <div class="normal-link" data-target="first-prize" data-pdf="file/file02.pdf">成果获校级成果一等奖</div>
+            <div class="normal-link" data-target="achievement-topic" data-pdf="file/file04.pdf">成果依托课题</div>
         </div>
         
-        <!-- 佐证材料导航栏 -->
+        <!-- 佐证材料导航栏 - 6个导航键 -->
         <div class="evidence-nav">
             <div class="evidence-title-container">
                 <div class="evidence-title">佐证材料</div>
@@ -494,90 +551,153 @@
                 <div class="dropdown">
                     <button class="dropdown-btn" id="exploreButton">探索成果材料<br>(2016-2019)</button>
                     <ul class="dropdown-menu" id="exploreMenu">
-                        <li><a href="javascript:openPdf('pdf_idea_result.html')" class="dropdown-item">思想引领成果</a></li>
-                        <li><a href="javascript:openPdf('pdf_teaching_result.html')" class="dropdown-item">教学实施成果</a></li>
-                        <li><a href="javascript:openPdf('pdf_research_result.html')" class="dropdown-item">教研实施成果</a></li>
+                        <li><div class="dropdown-item" data-target="idea-result" data-pdf="file/file05.pdf" data-parent="exploreButton">思想引领成果</div></li>
+                        <li><div class="dropdown-item" data-target="teaching-result" data-pdf="file/file06.pdf" data-parent="exploreButton">教学实施成果</div></li>
+                        <li><div class="dropdown-item" data-target="research-result" data-pdf="file/file07.pdf" data-parent="exploreButton">教研实施成果</div></li>
                     </ul>
                 </div>
                 <!-- 实践成果材料 -->
                 <div class="dropdown">
                     <button class="dropdown-btn" id="practiceButton">实践成果材料<br>(2020至今)</button>
                     <ul class="dropdown-menu" id="practiceMenu">
-                        <li><a href="javascript:openPdf('pdf_practice_idea.html')" class="dropdown-item">思想引领成果</a></li>
-                        <li><a href="javascript:openPdf('pdf_practice_teaching.html')" class="dropdown-item">教学实施成果</a></li>
-                        <li><a href="javascript:openPdf('pdf_practice_research.html')" class="dropdown-item">教研实施成果</a></li>
+                        <li><div class="dropdown-item" data-target="practice-idea" data-pdf="file/file09.pdf" data-parent="practiceButton">思想引领成果</div></li>
+                        <li><div class="dropdown-item" data-target="practice-teaching" data-pdf="file/file10.pdf" data-parent="practiceButton">教学实施成果</div></li>
+                        <li><div class="dropdown-item" data-target="practice-research" data-pdf="file/file11.pdf" data-parent="practiceButton">教研实施成果</div></li>
                     </ul>
                 </div>
-                <a href="javascript:openPdf('pdf_education_effect.html')" class="evidence-link">育人成效证明材料</a>
-                <a href="javascript:openPdf('pdf_promotion_application.html')" class="evidence-link">推广应用证明材料</a>
-                <a href="javascript:openPdf('pdf_social_impact.html')" class="evidence-link">社会影响证明材料</a>
+                <div class="evidence-link" data-target="education-effect" data-pdf="file/file12.pdf">育人成效证明材料</div>
+                <div class="evidence-link" data-target="promotion-application" data-pdf="file/file13.pdf">推广应用证明材料</div>
+                <div class="evidence-link" data-target="social-impact" data-pdf="file/file14.pdf">社会影响证明材料</div>
             </div>
         </div>
 
-        <!-- 推荐书导航栏 -->
+        <!-- 推荐书导航栏 - 4个导航键 -->
         <div class="sub-nav">
             <div class="sub-nav-title-container">
                 <div class="title">推荐书</div>
             </div>
             <div class="sub-links">
-                <a href="javascript:openPdf('pdf_achievement_intro.html')" class="sub-link">成果简介</a>
-                <a href="javascript:openPdf('pdf_contributor_info.html')" class="sub-link">主要完成人情况</a>
-                <a href="javascript:openPdf('pdf_organization_info.html')" class="sub-link">主要完成单位情况</a>
-                <a href="javascript:openPdf('pdf_recommendation_opinion.html')" class="sub-link">推荐意见</a>
+                <div class="sub-link" data-target="achievement-intro" data-pdf="file/file15.pdf">成果简介</div>
+                <div class="sub-link" data-target="contributor-info" data-pdf="file/file08.pdf">主要完成人情况</div>
+                <div class="sub-link" data-target="organization-info" data-pdf="file/file16.pdf">主要完成单位情况</div>
+                <div class="sub-link" data-target="recommendation-opinion" data-pdf="file/file17.pdf">推荐意见</div>
             </div>
         </div>
        
-        <!-- 红色图片区域 -->
-        <div class="hong01">
-            <img src="images/hongse01.png" alt="红色图片1">
-            <a href="javascript:openPdf('pdf_special_page.html')">
-                <img src="images/hongse03.png" alt="红色图片2" id="hoverSwapImg">
-            </a>
-            <img src="images/hongse02.png" alt="红色图片3">
-        </div>
+        <!-- 内容容器 -->
+        <div class="content-container">
+            <!-- 首页内容区域 -->
+            <div class="home-content" id="home-content">
+                <!-- 红色图片区域 -->
+                <div class="hong01">
+                    <img src="images/hongse01.png" alt="红色图片1">
+                    <div id="hoverSwapImgContainer">
+                        <img src="images/hongse03.png" alt="红色图片2" id="hoverSwapImg">
+                    </div>
+                    <img src="images/hongse02.png" alt="红色图片3">
+                </div>
 
-        <!-- 图片展示区域 -->
-        <div class="img-row">
-            <div class="kuai">
-                <a href="javascript:openPdf('pdf_viewer.html')">
-                    <img src="images/kuai01.png" alt="快速导航1(点击打开pdf)">
-                </a>
-                <a href="javascript:openPdf('pdf_kuai02.html')">
-                    <img src="images/kuai02.png" alt="快速导航2(点击打开pdf)">
-                </a>
-                <a href="javascript:openPdf('file/file21.pdf')">
-                    <img src="images/kuai03.png" alt="快速导航3(点击打开file21.pdf)">
-                </a>
-                <a href="javascript:openPdf('pdf_kuai04.html')">
-                    <img src="images/kuai04.png" alt="快速导航4(点击打开pdf)">
-                </a>
-            </div>
-            <div class="kuang">
-                <img src="images/kuang01.jpg" alt="">
-            </div>
-        </div>
-        <br><br>
+                <!-- 图片展示区域 -->
+                <div class="img-row">
+                    <div class="kuai">
+                        <img src="images/kuai01.png" alt="快速导航1(点击打开pdf)" data-target="quick-viewer" data-pdf="file/file18.pdf">
+                        <img src="images/kuai02.png" alt="快速导航2(点击打开pdf)" data-target="quick-kuai02" data-pdf="file/file19.pdf">
+                        <img src="images/kuai03.png" alt="快速导航3(点击打开file21.pdf)" data-target="quick-kuai03" data-pdf="file/file21.pdf">
+                        <img src="images/kuai04.png" alt="快速导航4(点击打开pdf)" data-target="quick-kuai04" data-pdf="file/file20.pdf">
+                    </div>
+                    <div class="kuang">
+                        <img src="images/kuang01.jpg" alt="">
+                    </div>
+                </div>
+                <br><br>
 
-        <!-- 装饰区域 -->
-        <div class="hong02"></div>
+                <!-- 装饰区域 -->
+                <div class="hong02"></div>
 
-        <!-- 成果展示区域 -->
-        <div class="zhan">
-            <div class="zhan-item">
-                <img src="images/zhan01.jpg" alt="">
-                <p class="zhan-text">5.2016年广东省南粤优秀教师李晓培</p>
+                <!-- 成果展示区域 -->
+                <div class="zhan">
+                    <div class="zhan-item">
+                        <img src="images/zhan01.jpg" alt="">
+                        <p class="zhan-text">5.2016年广东省南粤优秀教师李晓培</p>
+                    </div>
+                    <div class="zhan-item">
+                        <img src="images/zhan02.jpg" alt="">
+                        <p class="zhan-text">6.2016年广东省高校思政课青年教师基本功...</p>
+                    </div>
+                    <div class="zhan-item">
+                        <img src="images/zhan03.jpg" alt="">
+                        <p class="zhan-text">7.2021年第二届全国高校思想政治理论课教...</p>
+                    </div>
+                    <div class="zhan-item">
+                        <img src="images/zhan04.jpg" alt="">
+                        <p class="zhan-text">8.国家社会科学基金研究高校思想政治理...</p>
+                    </div>
+                </div>
             </div>
-            <div class="zhan-item">
-                <img src="images/zhan02.jpg" alt="">
-                <p class="zhan-text">6.2016年广东省高校思政课青年教师基本功...</p>
+
+            <!-- PDF内容区域模板 -->
+            <div class="pdf-content" id="school-notice">
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file02.pdf#page=1"></iframe>
             </div>
-            <div class="zhan-item">
-                <img src="images/zhan03.jpg" alt="">
-                <p class="zhan-text">7.2021年第二届全国高校思想政治理论课教...</p>
+            <div class="pdf-content" id="first-prize">
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file03.pdf#page=1"></iframe>
             </div>
-            <div class="zhan-item">
-                <img src="images/zhan04.jpg" alt="">
-                <p class="zhan-text">8.国家社会科学基金研究高校思想政治理...</p>
+            <div class="pdf-content" id="achievement-topic">
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file04.pdf#page=1"></iframe>
+            </div>
+            <div class="pdf-content" id="idea-result">
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file11.pdf#page=1"></iframe>
+            </div>
+            <div class="pdf-content" id="teaching-result">
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file12.pdf#page=1"></iframe>
+            </div>
+            <div class="pdf-content" id="research-result">
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file13.pdf#page=1"></iframe>
+            </div>
+            <div class="pdf-content" id="practice-idea">
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file14.pdf#page=1"></iframe>
+            </div>
+            <div class="pdf-content" id="practice-teaching">
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file15.pdf#page=1"></iframe>
+            </div>
+            <div class="pdf-content" id="practice-research">
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file16.pdf#page=1"></iframe>
+            </div>
+            <div class="pdf-content" id="education-effect">
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file17.pdf#page=1"></iframe>
+            </div>
+            <div class="pdf-content" id="promotion-application">
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file18.pdf#page=1"></iframe>
+            </div>
+            <div class="pdf-content" id="social-impact">
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file19.pdf#page=1"></iframe>
+            </div>
+            <div class="pdf-content" id="achievement-intro">
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file07.pdf#page=1"></iframe>
+            </div>
+            <div class="pdf-content" id="contributor-info">
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file08.pdf#page=1"></iframe>
+            </div>
+            <div class="pdf-content" id="organization-info">
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file09.pdf#page=1"></iframe>
+            </div>
+            <div class="pdf-content" id="recommendation-opinion">
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file10.pdf#page=1"></iframe>
+            </div>
+            <div class="pdf-content" id="quick-viewer">
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file01.pdf#page=1"></iframe>
+            </div>
+            <div class="pdf-content" id="quick-kuai02">
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file05.pdf#page=1"></iframe>
+            </div>
+            <div class="pdf-content" id="quick-kuai03">
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file21.pdf#page=1"></iframe>
+            </div>
+            <div class="pdf-content" id="quick-kuai04">
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file06.pdf#page=1"></iframe>
+            </div>
+            <div class="pdf-content" id="special-page">
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file20.pdf#page=1"></iframe>
             </div>
         </div>
     </div>
@@ -588,25 +708,61 @@
     </div>
 
     <script>
-    // 1. 设备检测函数
+    // 1. 显示首页内容
+    function showHome() {
+        // 隐藏所有PDF内容区域
+        document.querySelectorAll('.pdf-content').forEach(el => {
+            el.style.display = 'none';
+        });
+        
+        // 显示首页内容
+        document.querySelector('.home-content').style.display = 'block';
+        
+        // 重置所有导航高亮
+        resetNavigationHighlight();
+        
+        // 高亮首页导航
+        document.getElementById('homeNav').classList.add('active');
+    }
+
+    // 2. 显示PDF内容
+    function showPdf(targetId) {
+        // 隐藏首页内容
+        document.querySelector('.home-content').style.display = 'none';
+        
+        // 隐藏所有PDF内容区域
+        document.querySelectorAll('.pdf-content').forEach(el => {
+            el.style.display = 'none';
+        });
+        
+        // 显示目标PDF内容区域
+        const targetElement = document.getElementById(targetId);
+        if (targetElement) {
+            targetElement.style.display = 'block';
+        }
+        
+        // 重置所有导航高亮
+        resetNavigationHighlight();
+    }
+
+    // 3. 重置导航高亮状态
+    function resetNavigationHighlight() {
+        // 移除所有导航元素的active类
+        document.querySelectorAll(
+            '.normal-link, .evidence-link, .dropdown-btn, .dropdown-item, .sub-link'
+        ).forEach(item => {
+            item.classList.remove('active');
+        });
+    }
+
+    // 4. 设备检测函数
     function isMobileDevice() {
         return (typeof window.orientation !== "undefined") || 
                (navigator.userAgent.indexOf('IEMobile') !== -1) ||
                /Android|iPhone|iPad|iPod|BlackBerry|Opera Mini|IEMobile|Mobile/i.test(navigator.userAgent);
     }
 
-    // 2. PDF打开控制函数
-    function openPdf(pdfUrl) {
-        if (isMobileDevice()) {
-            // 手机端：当前页面打开
-            window.location.href = pdfUrl;
-        } else {
-            // 电脑端：新页面打开
-            window.open(pdfUrl, '_blank');
-        }
-    }
-
-    // 3. 下拉菜单交互
+    // 5. 下拉菜单交互
     function initDropdown(buttonId, menuId) {
         const button = document.getElementById(buttonId);
         const menu = document.getElementById(menuId);
@@ -633,6 +789,9 @@
         button.addEventListener('click', function(e) {
             e.stopPropagation();
             menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+            // 点击父按钮时高亮自身
+            resetNavigationHighlight();
+            this.classList.add('active');
         });
     }
     
@@ -647,7 +806,7 @@
         });
     });
 
-    // 4. 红色图片悬浮切换
+    // 6. 红色图片悬浮切换
     const hoverSwapImg = document.getElementById('hoverSwapImg');
     if (hoverSwapImg) {
         const originalImgSrc = hoverSwapImg.src;
@@ -657,20 +816,74 @@
         hoverSwapImg.addEventListener('mouseleave', () => {
             hoverSwapImg.src = originalImgSrc;
         });
+        
+        // 红色图片点击事件
+        hoverSwapImg.addEventListener('click', () => {
+            showPdf('special-page');
+            // 高亮相关导航（如果需要）
+        });
     }
 
-    // 5. 首页导航激活状态
-    const normalLinks = document.querySelectorAll('.nav .normal-link');
-    const homeNav = document.getElementById('homeNav');
-    normalLinks.forEach(link => {
-        link.addEventListener('mousedown', () => {
-            homeNav.classList.remove('active');
-            link.classList.add('active');
+    // 7. 绑定导航点击事件
+    // 顶部主导航
+    document.querySelectorAll('.nav .normal-link[data-target]').forEach(link => {
+        link.addEventListener('click', function() {
+            const targetId = this.getAttribute('data-target');
+            showPdf(targetId);
+            this.classList.add('active');
         });
-        link.addEventListener('mouseup', () => {
-            link.classList.remove('active');
-            homeNav.classList.add('active');
+    });
+    
+    // 首页按钮
+    document.querySelector('.nav .normal-link[data-action="show-home"]').addEventListener('click', showHome);
+    
+    // 佐证材料导航（普通链接）
+    document.querySelectorAll('.evidence-link[data-target]').forEach(link => {
+        link.addEventListener('click', function() {
+            const targetId = this.getAttribute('data-target');
+            showPdf(targetId);
+            this.classList.add('active');
         });
+    });
+    
+    // 下拉菜单项（点击时高亮父级按钮）
+    document.querySelectorAll('.dropdown-item[data-target]').forEach(item => {
+        item.addEventListener('click', function() {
+            const targetId = this.getAttribute('data-target');
+            const parentBtnId = this.getAttribute('data-parent'); // 获取父级按钮ID
+            showPdf(targetId);
+            
+            // 高亮父级按钮，菜单项本身不高亮
+            if (parentBtnId) {
+                const parentBtn = document.getElementById(parentBtnId);
+                if (parentBtn) {
+                    parentBtn.classList.add('active');
+                }
+            }
+        });
+    });
+    
+    // 推荐书导航
+    document.querySelectorAll('.sub-link[data-target]').forEach(link => {
+        link.addEventListener('click', function() {
+            const targetId = this.getAttribute('data-target');
+            showPdf(targetId);
+            this.classList.add('active');
+        });
+    });
+    
+    // 快速导航图片（点击不影响导航高亮）
+    document.querySelectorAll('.kuai img[data-target]').forEach(img => {
+        img.addEventListener('click', function() {
+            const targetId = this.getAttribute('data-target');
+            showPdf(targetId);
+            // 快速导航点击后不高亮任何导航键，保持当前导航高亮状态
+        });
+    });
+
+    // 8. 页面加载时初始化
+    window.addEventListener('load', function() {
+        showHome();
     });
     </script>
 </body>
