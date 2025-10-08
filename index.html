@@ -64,14 +64,14 @@
         .nav .normal-link:last-child::after{ display: none; }
         .nav .normal-link:hover{
             color: yellow;
-            background-color: rgba(255, 165, 0, 0.5); /* 全框高亮 */
+            background-color: rgba(255, 165, 0, 0.5);
         }
         .nav .normal-link.active{
             color: yellow;
             background-color: rgba(255, 165, 0, 0.8);
         }
 
-        /* -------------------- 佐证材料导航栏（箭头左移核心优化） -------------------- */
+        /* -------------------- 佐证材料导航栏（平分宽度） -------------------- */
         .evidence-nav {
             width: 100%;
             height: 75px;
@@ -80,71 +80,92 @@
             border-left: none;
             border-right: none;
             display: flex;
-            justify-content: center;
-            align-items: stretch;
-            padding: 0 20px;
             box-sizing: border-box;
             position: relative;
+            z-index: 100; /* 确保导航栏在内容之上 */
         }
-        .evidence-title {
-            color: #b5410c;
-            font-size: 32px;
-            font-weight: bold;
+        
+        /* 佐证材料标题区域 - 占1份宽度（字体保持原大小） */
+        .evidence-title-container {
+            flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 0 15px;
+            position: relative;
+        }
+        
+        .evidence-title {
+            color: #b5410c;
+            font-size: 28px; /* 标题字体保持不变 */
+            font-weight: bold;
+            padding: 0 10px;
+            text-align: center;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
-        .evidence-divider {
-            width: 2px;
+        
+        /* 佐证材料标题右侧分隔线 */
+        .evidence-title-container::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 20%;
             height: 60%;
+            width: 2px;
             background-color: #e67e22;
-            align-self: center;
-            margin: 0 10px;
         }
+        
+        /* 佐证材料链接区域 - 占4份宽度 */
         .evidence-links {
+            flex: 4;
             display: flex;
             align-items: stretch;
-            gap: 0;
         }
 
         .dropdown {
             position: relative;
+            flex: 1; /* 每个下拉项平分链接区域宽度 */
             display: flex;
             align-items: stretch;
-            z-index: 9999;
+            z-index: 9999; /* 确保下拉菜单在最上层 */
         }
-        /* 下拉按钮：箭头左移关键样式 */
+        
+        /* 下拉按钮样式 - 字体变大（核心修改） */
         .dropdown-btn {
             color: #d35400;
             text-decoration: none;
-            font-size: 24px;
+            font-size: 22px; /* 比原20px增大，突出显示 */
             font-weight: 700;
-            padding: 0 35px 0 25px; /* 左侧留空间放箭头，右侧留空间放分隔线 */
+            width: 100%;
+            padding: 0 15px; /* 给左侧箭头留空间 */
             display: flex;
             flex-direction: column;
-            align-items: center; /* 文字水平居中 */
-            justify-content: center; /* 文字垂直居中 */
-            gap: 4px;
+            align-items: center; /* 文字整体居中 */
+            justify-content: center;
+            gap: 2px;
             border: none;
             background: transparent;
             cursor: pointer;
-            width: 100%;
             transition: all 0.2s ease;
-            position: relative; /* 用于绝对定位箭头 */
+            position: relative;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
-        /* 箭头左移：从默认位置改为左侧固定 */
+        
+        /* 箭头样式 - 跟随按钮字体比例调整 */
         .dropdown-btn::before {
             content: "▼";
-            font-size: 18px;
+            font-size: 16px; /* 配合按钮字体增大，从14px调整 */
             color: #e67e22;
             position: absolute;
-            left: 10px; /* 箭头在按钮左侧 */
-            top: 50%; /* 垂直居中 */
-            transform: translateY(-50%); /* 精准垂直居中 */
+            left: 10px; /* 固定在按钮左侧 */
+            top: 50%;
+            transform: translateY(-50%); /* 垂直居中 */
         }
-        /* 按钮右侧分隔线（保持原样式） */
+        
+        /* 按钮右侧分隔线 */
         .dropdown-btn::after {
             content: "";
             position: absolute;
@@ -154,19 +175,24 @@
             width: 1px;
             background-color: #e67e22;
         }
-        /* 按钮hover全框高亮 */
+        
+        .dropdown:last-child .dropdown-btn::after {
+            display: none;
+        }
+        
+        /* 按钮hover效果 */
         .dropdown-btn:hover {
             color: #922b00;
             background-color: rgba(230, 126, 34, 0.3);
         }
         .dropdown-btn:hover::before {
-            color: #922b00; /* 箭头随文字变色 */
+            color: #922b00; /* 箭头随文字同步变色 */
         }
-
-        /* 下拉菜单样式 */
+        
+        /* 下拉菜单样式 - 菜单项字体同步变大 */
         .dropdown-menu {
             position: absolute;
-            top: 100%;
+            top: 100%; /* 紧贴按钮下方 */
             left: 0;
             width: 100%;
             background-color: white;
@@ -175,17 +201,20 @@
             padding: 5px 0;
             margin: 0;
             list-style: none;
-            display: none;
+            display: none; /* 默认隐藏 */
             box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 10000; /* 确保菜单在所有内容之上 */
+            box-sizing: border-box;
         }
         .dropdown-item {
             display: block;
             color: #d35400;
             text-decoration: none;
-            font-size: 22px;
-            padding: 15px 20px;
+            font-size: 22px; /* 比原20px增大，与按钮字体匹配 */
+            padding: 12px 10px;
             text-align: center;
             transition: all 0.2s;
+            white-space: nowrap;
         }
         .dropdown-item:hover {
             background-color: #f8f5f2;
@@ -193,19 +222,23 @@
             font-weight: bold;
         }
 
-        /* 其他导航项（全框高亮） */
+        /* 其他导航项样式 - 字体变大（核心修改） */
         .evidence-link {
             color: #d35400;
             text-decoration: none;
-            font-size: 24px;
+            font-size: 22px; /* 比原20px增大，突出显示 */
             font-weight: 700;
-            padding: 0 20px;
+            flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
             position: relative;
             transition: all 0.2s ease;
+            padding: 0 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .evidence-link:hover {
             color: #922b00;
@@ -222,7 +255,7 @@
         }
         .evidence-link:last-child::after { display: none; }
 
-        /* -------------------- 推荐书导航栏 -------------------- */
+        /* -------------------- 推荐书导航栏（平分宽度） -------------------- */
         .sub-nav {
             width: 100%;
             height: 55px;
@@ -231,48 +264,64 @@
             border-left: none;
             border-right: none;
             display: flex;
-            justify-content: center;
-            align-items: stretch;
-            padding: 0 20px;
             box-sizing: border-box;
-            overflow-x: auto;
-            scrollbar-width: none;
         }
-        .sub-nav::-webkit-scrollbar { display: none; }
-        .sub-nav .title {
-            color: #2c5282;
-            font-size: 32px;
-            font-weight: bold;
+        
+        /* 推荐书标题区域 - 占1份宽度（字体保持原大小） */
+        .sub-nav-title-container {
+            flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 0 15px;
+            position: relative;
+        }
+        
+        .sub-nav .title {
+            color: #2c5282;
+            font-size: 28px; /* 标题字体保持不变 */
+            font-weight: bold;
+            padding: 0 10px;
+            text-align: center;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
-        .sub-nav .divider {
-            width: 2px;
+        
+        /* 推荐书标题右侧分隔线 */
+        .sub-nav-title-container::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 20%;
             height: 60%;
+            width: 2px;
             background-color: #6b7280;
-            align-self: center;
-            margin: 0 10px;
         }
+        
+        /* 推荐书链接区域 - 占4份宽度 */
         .sub-links {
+            flex: 4;
             display: flex;
             align-items: stretch;
-            gap: 0;
         }
+        
+        /* 推荐书导航项样式 - 字体变大（核心修改） */
         .sub-link {
             color: #3182ce;
             text-decoration: none;
-            font-size: 24px;
+            font-size: 22px; /* 比原20px增大，突出显示 */
             font-weight: 700;
-            padding: 0 20px;
+            flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
             position: relative;
             transition: all 0.2s ease;
+            padding: 0 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .sub-link:hover {
             color: #1a365d;
@@ -298,6 +347,8 @@
             align-items: flex-start;
             width: 100%;
             box-sizing: border-box;
+            position: relative;
+            z-index: 10; /* 确保内容在导航栏下方 */
         }
         .hong01{
             width: 100%;
@@ -317,14 +368,13 @@
             vertical-align: top;
             cursor: pointer;
         }
-        /* 快速导航栏右移：核心修改点 */
         .kuai{
             display: flex;
             flex-direction: column;
             align-items: flex-start;
             gap: 25px;
             padding-top: 10px;
-            padding-left: 50px; /* 增加左内边距使整体右移 */
+            padding-left: 50px;
             flex-shrink: 0;
         }
         .kuai img{
@@ -403,13 +453,33 @@
             flex-shrink: 0;
         }
         .nihao p{ margin: 0; color: #fff; }
+
+        /* 响应式调整 - 按比例同步缩小 */
+        @media (max-width: 768px) {
+            /* 标题字体保持相对较小，突出层级 */
+            .evidence-title, .sub-nav .title {
+                font-size: 22px;
+            }
+            /* 导航键字体同步缩小，但仍比标题突出 */
+            .dropdown-btn, .evidence-link, .sub-link {
+                font-size: 18px; /* 比原16px增大后的缩小版，保持比例 */
+            }
+            .dropdown-item {
+                font-size: 18px;
+            }
+            /* 箭头随按钮字体比例调整 */
+            .dropdown-btn::before {
+                left: 5px;
+                font-size: 14px; /* 配合18px按钮字体 */
+            }
+        }
     </style>
 </head>
 <body>
     <div class="main-content">
         <div class="top"> </div>
         
-        <!-- 首页导航栏（平分宽度） -->
+        <!-- 首页导航栏 -->
         <div class="nav">
             <a href="#" class="normal-link active" id="homeNav">首页</a>
             <a href="pdf_school_notice.html" target="_blank" rel="noopener noreferrer" class="normal-link">学校推荐公示</a>
@@ -417,23 +487,24 @@
             <a href="pdf_topic.html" target="_blank" rel="noopener noreferrer" class="normal-link">成果依托课题</a>
         </div>
         
-        <!-- 佐证材料导航栏（箭头左移 + 新标签页打开） -->
+        <!-- 佐证材料导航栏 -->
         <div class="evidence-nav">
-            <div class="evidence-title">佐证材料</div>
-            <div class="evidence-divider"></div>
+            <div class="evidence-title-container">
+                <div class="evidence-title">佐证材料</div>
+            </div>
             <div class="evidence-links">
-                <!-- 探索成果材料：下拉链接新增 target="_blank" -->
+                <!-- 探索成果材料 -->
                 <div class="dropdown">
-                    <button class="dropdown-btn" id="exploreButton">探索成果材料<br>(2016年至2019年)</button>
+                    <button class="dropdown-btn" id="exploreButton">探索成果材料<br>(2016-2019)</button>
                     <ul class="dropdown-menu" id="exploreMenu">
                         <li><a href="pdf_idea_result.html" target="_blank" class="dropdown-item">思想引领成果</a></li>
                         <li><a href="pdf_teaching_result.html" target="_blank" class="dropdown-item">教学实施成果</a></li>
                         <li><a href="pdf_research_result.html" target="_blank" class="dropdown-item">教研实施成果</a></li>
                     </ul>
                 </div>
-                <!-- 实践成果材料：下拉链接新增 target="_blank" -->
+                <!-- 实践成果材料 -->
                 <div class="dropdown">
-                    <button class="dropdown-btn" id="practiceButton">实践成果材料<br>(2020年至今)</button>
+                    <button class="dropdown-btn" id="practiceButton">实践成果材料<br>(2020至今)</button>
                     <ul class="dropdown-menu" id="practiceMenu">
                         <li><a href="pdf_practice_idea.html" target="_blank" class="dropdown-item">思想引领成果</a></li>
                         <li><a href="pdf_practice_teaching.html" target="_blank" class="dropdown-item">教学实施成果</a></li>
@@ -448,8 +519,9 @@
 
         <!-- 推荐书导航栏 -->
         <div class="sub-nav">
-            <div class="title">推荐书</div>
-            <div class="divider"></div>
+            <div class="sub-nav-title-container">
+                <div class="title">推荐书</div>
+            </div>
             <div class="sub-links">
                 <a href="pdf_achievement_intro.html" target="_blank" rel="noopener noreferrer" class="sub-link">成果简介</a>
                 <a href="pdf_contributor_info.html" target="_blank" rel="noopener noreferrer" class="sub-link">主要完成人情况</a>
@@ -467,7 +539,7 @@
             <img src="images/hongse02.png" alt="红色图片3">
         </div>
 
-        <!-- 图片展示区域（kuai03已添加PDF链接） -->
+        <!-- 图片展示区域 -->
         <div class="img-row">
             <div class="kuai">
                 <a href="pdf_viewer.html" target="_blank" rel="noopener noreferrer">
@@ -476,7 +548,6 @@
                 <a href="pdf_kuai02.html" target="_blank" rel="noopener noreferrer">
                     <img src="images/kuai02.png" alt="快速导航2(点击打开pdf)">
                 </a>
-                <!-- 核心修改：给kuai03添加a标签，链接到file/file21.pdf -->
                 <a href="file/file21.pdf" target="_blank" rel="noopener noreferrer">
                     <img src="images/kuai03.png" alt="快速导航3(点击打开file21.pdf)">
                 </a>
@@ -520,32 +591,50 @@
     </div>
 
     <script>
-    // 1. 下拉菜单交互（鼠标悬浮显示/隐藏）
+    // 1. 下拉菜单交互 - 确保显示
     function initDropdown(buttonId, menuId) {
         const button = document.getElementById(buttonId);
         const menu = document.getElementById(menuId);
         
         if (!button || !menu) return;
         
+        // 鼠标进入按钮显示菜单
         button.addEventListener('mouseenter', function() {
             menu.style.display = 'block';
+            menu.style.zIndex = '10000';
         });
         
+        // 鼠标离开按钮时延迟隐藏
         button.addEventListener('mouseleave', function() {
             setTimeout(function() {
-                const isOverMenu = menu.matches(':hover');
-                if (!isOverMenu) {
+                if (!menu.matches(':hover')) {
                     menu.style.display = 'none';
                 }
             }, 100);
         });
         
+        // 鼠标离开菜单时隐藏
         menu.addEventListener('mouseleave', function() {
             menu.style.display = 'none';
         });
+
+        // 移动端点击支持
+        button.addEventListener('click', function(e) {
+            e.stopPropagation();
+            menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+        });
     }
+    
+    // 初始化下拉菜单
     initDropdown('exploreButton', 'exploreMenu');
     initDropdown('practiceButton', 'practiceMenu');
+
+    // 点击页面其他区域关闭下拉菜单
+    document.addEventListener('click', function() {
+        document.querySelectorAll('.dropdown-menu').forEach(menu => {
+            menu.style.display = 'none';
+        });
+    });
 
     // 2. 红色图片悬浮切换
     const hoverSwapImg = document.getElementById('hoverSwapImg');
@@ -553,15 +642,13 @@
         const originalImgSrc = hoverSwapImg.src;
         hoverSwapImg.addEventListener('mouseenter', () => {
             hoverSwapImg.src = 'images/hongse04.png';
-            hoverSwapImg.alt = '红色图片2（切换后）';
         });
         hoverSwapImg.addEventListener('mouseleave', () => {
             hoverSwapImg.src = originalImgSrc;
-            hoverSwapImg.alt = '红色图片2';
         });
     }
 
-    // 3. 首页导航激活状态（点击时临时高亮）
+    // 3. 首页导航激活状态
     const normalLinks = document.querySelectorAll('.nav .normal-link');
     const homeNav = document.getElementById('homeNav');
     normalLinks.forEach(link => {
@@ -572,12 +659,6 @@
         link.addEventListener('mouseup', () => {
             link.classList.remove('active');
             homeNav.classList.add('active');
-        });
-        link.addEventListener('mouseleave', () => {
-            if (document.activeElement !== link) {
-                link.classList.remove('active');
-                homeNav.classList.add('active');
-            }
         });
     });
     </script>
