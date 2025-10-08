@@ -7,46 +7,32 @@
     <style>
         body{
             margin: 0;
-            padding: 20px;
+            padding: 0;
             background-color: #f5f5f5;
         }
-        /* 简化容器样式，仅用于居中PDF内容 */
         .pdf-container{
-            max-width: 1200px;
-            margin: 0 auto;
+            width: 100%;
+            height: 100vh;
+            box-sizing: border-box;
         }
-        /* 右侧pdf区域，占满宽度 */
         .pdf-content{
             width: 100%;
-            background-color: white;
-            padding: 15px;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            height: 100%;
         }
         iframe{
             width: 100%;
-            height: 800px;
+            height: 100vh;
             border: none;
-            border-radius: 4px;
-        }
-        /* 手机端适配，调整PDF高度 */
-        @media (max-width:900px){
-            .pdf-content{
-                min-width: 100%;
-            }
-            iframe{
-                height: 600px;
-            }
         }
     </style>
 </head>
 <body>
-    <!-- pdf容器 -->
-     <div class="pdf-container">
-         <!-- 仅保留PDF内容展示，已删除左侧目录 -->
-          <div class="pdf-content">
-            <iframe src="file/file01.pdf#page=1"></iframe>
-          </div>
-     </div>
+    <div class="pdf-container">
+        <div class="pdf-content">
+            <!-- 保持统一路径规则，通过../../定位到file01.pdf -->
+            <iframe src="pdfjs/web/viewer.html?file=../../file/file01.pdf#page=1"></iframe>
+        </div>
+    </div>
 </body>
 </html>
+    
