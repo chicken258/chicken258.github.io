@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成果详情</title>
+    <style>
+        /* 基础样式 */
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 顶部返回导航（复用首页导航样式） */
+        .nav {
+            width: 100%;
+            height: 65px;
+            background-color: #0a3d30;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+        .back-home {
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .back-home:hover {
+            color: yellow;
+        }
+
+        /* 详情页主体布局：左右分栏 */
+        .detail-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* 左侧列表栏：固定宽度，可滚动 */
+        .detail-list {
+            width: 350px;
+            background-color: #f8f9fa;
+            border-right: 2px solid #b5410c;
+            overflow-y: auto;
+            padding: 20px 0;
+            box-sizing: border-box;
+            scrollbar-width: thin;
+        }
+        .detail-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .detail-list::-webkit-scrollbar-thumb {
+            background-color: #b5410c;
+            border-radius: 3px;
+        }
+        .list-item {
+            padding: 15px 20px;
+            font-size: 18px;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-left: 4px solid transparent;
+            line-height: 1.4;
+        }
+        .list-item:hover {
+            background-color: #f0e6dc;
+            color: #b5410c;
+        }
+        .list-item.active {
+            background-color: #f0e6dc;
+            color: #b5410c;
+            border-left: 4px solid #b5410c;
+            font-weight: bold;
+        }
+
+        /* 右侧大图展示栏：自适应宽度，居中显示 */
+        .detail-image {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #fff;
+            padding: 40px;
+            box-sizing: border-box;
+        }
+        .detail-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .detail-image img:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        /* 响应式调整：小屏幕上下分栏 */
+        @media (max-width: 768px) {
+            .detail-container {
+                flex-direction: column;
+            }
+            .detail-list {
+                width: 100%;
+                height: 200px;
+                border-right: none;
+                border-bottom: 2px solid #b5410c;
+            }
+            .detail-image {
+                padding: 20px;
+            }
+            .back-home {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部返回导航：可回到首页 -->
+    <div class="nav">
+        <div class="back-home" onclick="window.location.href='index.html'">
+            <span>←</span> 返回首页
+        </div>
+    </div>
+
+    <!-- 详情页主体：左右分栏 -->
+    <div class="detail-container">
+        <!-- 左侧：zhan01-zhan15文字列表 -->
+        <div class="detail-list" id="detailList">
+            <!-- 列表项通过JS动态生成 -->
+        </div>
+
+        <!-- 右侧：当前选中项的大图展示 -->
+        <div class="detail-image" id="detailImage">
+            <img src="" alt="成果大图" id="mainImage">
+        </div>
+    </div>
+
+    <script>
+        // 轮播图数据（与首页保持完全一致，确保文字和图片路径匹配）
+        const carouselImageList = [
+            { img: "images/zhan01.jpg", text: "1.2018年度全国高校优秀中青年思想政治理论课教师择优资助计划" },
+            { img: "images/zhan02.jpg", text: "2.2017全国高校思想政治理论课教学标兵 李晓培" },
+            { img: "images/zhan03.jpg", text: "3.2016年赣粤桂滇琼五省(区)高校青年教师教学基本功大赛二等奖" },
+            { img: "images/zhan04.jpg", text: "4.教育部高校思想政治理论课教师2016年度影响力提名人物" },
+            { img: "images/zhan05.jpg", text: "5.2016年广东省南粤优秀教师李晓培" },
+            { img: "images/zhan06.jpg", text: "6.2016年广东省高校思政课青年教师基本功比赛一等奖" },
+            { img: "images/zhan07.jpg", text: "7.2021年第二届全国高校思想政治理论课教学展示暨优秀课程观摩活动教学展示一等奖" },
+            { img: "images/zhan08.jpg", text: "8.国家社会科学基金研究高校思想政治理论课专项项目" },
+            { img: "images/zhan09.jpg", text: "9.广东省哲学社会科学规划学科共建项目" },
+            { img: "images/zhan10.jpg", text: "10.郑景云，2021年度第二届全国高校思想政治理论课教学展示暨优秀课程观摩活动二等奖证书" },
+            { img: "images/zhan11.jpg", text: "11.2021年教育部思想政治理论课教师研究专项结项证明" },
+            { img: "images/zhan12.jpg", text: "12.2017年全国高职高专思想政治理论课教学能手" },
+            { img: "images/zhan13.jpg", text: "13.课程思政研究中心" },
+            { img: "images/zhan14.png", text: "14.第三届全国高校思想政治理论课教学展示活动二等奖" },
+            { img: "images/zhan15.jpg", text: "15.职业院校同上一门思政课" }
+        ];
+
+        // 从URL获取当前点击的轮播项索引（首页跳转时携带）
+        function getUrlParam(name) {
+            const reg = new RegExp(`(^|&)${name}=([^&]*)(&|$)`);
+            const r = window.location.search.substr(1).match(reg);
+            // 若未获取到索引，默认显示第1项（index=0）
+            return r ? decodeURIComponent(r[2]) : 0;
+        }
+
+        // 初始化详情页：生成列表、加载默认大图
+        function initDetailPage() {
+            const listContainer = document.getElementById('detailList');
+            const mainImage = document.getElementById('mainImage');
+            const defaultIndex = parseInt(getUrlParam('index'));
+
+            // 1. 动态生成左侧文字列表（zhan01-zhan15）
+            carouselImageList.forEach((item, index) => {
+                const listItem = document.createElement('div');
+                listItem.className = `list-item ${index === defaultIndex ? 'active' : ''}`;
+                listItem.textContent = item.text;
+                listItem.dataset.index = index;
+
+                // 列表项点击事件：切换右侧大图和选中状态
+                listItem.addEventListener('click', () => {
+                    // 更新右侧大图
+                    mainImage.src = item.img;
+                    mainImage.alt = item.text;
+                    // 更新列表选中样式（取消其他项，选中当前项）
+                    document.querySelectorAll('.list-item').forEach(li => li.classList.remove('active'));
+                    listItem.classList.add('active');
+                });
+
+                listContainer.appendChild(listItem);
+            });
+
+            // 2. 加载默认大图（首页点击的轮播项）
+            const defaultItem = carouselImageList[defaultIndex];
+            mainImage.src = defaultItem.img;
+            mainImage.alt = defaultItem.text;
+
+            // 3. 大图加载失败时显示备用提示
+            mainImage.onerror = function() {
+                mainImage.src = "images/default.jpg"; // 可自行添加一张默认占位图
+                mainImage.alt = "图片加载失败";
+            };
+        }
+
+        // 页面加载完成后初始化
+        window.addEventListener('load', initDetailPage);
+    </script>
+</body>
+</html>
