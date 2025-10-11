@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>首页</title>
     <style>
-        /* 完全保留原首页页样式，仅新增内容区域控制相关样式 */
+        /* 基础样式 */
         html, body {
             overflow-x: hidden;
             margin: 0;
@@ -17,7 +17,7 @@
             flex-direction: column;
         }
         
-        /* 顶部区域 */
+        /* 顶部区域顶部区域 */
         .top{
             width: 100%;
             height: 470px;
@@ -368,13 +368,12 @@
             display: block;
         }
         
-        /* PDF内容区域 */
+        /* PDF内容区域 - 高度大幅增加 */
         .pdf-content {
             display: none;
             width: 1000px;
             max-width: 90%;
-            height: 800px;
-            max-height: 90vh;
+            height: 1200px; /* 大幅增加PDF容器高度 */
             margin: 0 auto;
             border: 2px solid red;
             padding: 5px;
@@ -392,13 +391,14 @@
         .img-row{
             height: 370px;
             display: flex;
-            gap: 30px;
+            gap: 50px;
             padding: 20px 15px 40px;
             align-items: flex-start;
             width: 100%;
             box-sizing: border-box;
             position: relative;
             z-index: 10;
+            justify-content: center;
         }
         .hong01{
             width: 100%;
@@ -422,9 +422,9 @@
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            gap: 25px;
+            gap: 27px;
             padding-top: 10px;
-            padding-left: 50px;
+            padding-left: 30px;
             flex-shrink: 0;
         }
         .kuai img{
@@ -442,11 +442,12 @@
             padding-top: 0;
             flex: 1;
             min-width: 0;
-        }
+             margin-left: 200px; /* 控制右移距离 */
+            }
         .kuang img{
             width: 100%;
             height: auto;
-            max-height: 400px;
+            max-height: 480px;
             margin-left: 0;
             object-fit: contain;
         }
@@ -457,53 +458,128 @@
             background-size: cover;
             background-repeat: no-repeat;
         }
-        .zhan{
-            height: 400px;
-            display: flex;
-            flex-direction: row;
-            align-items: flex-start;
-            gap: 10px;
-            padding: 10px 10px;
+
+        /* 成果展示区域（带无缝轮播效果） */
+        .zhan-container {
+            position: relative;
+            margin-top: 15px;
             width: 100%;
-            box-sizing: border-box;
-            overflow-x: auto;
-            scrollbar-width: none;
-            flex-shrink: 0;
+            overflow: hidden;
+            border: 3px solid #b5410c;
+            border-radius: 8px;
         }
-        .zhan::-webkit-scrollbar { display: none; }
-        .zhan-item{
+        
+        /* 轮播轨道 */
+        .zhan-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            will-change: transform;
+        }
+        
+        /* 轮播项样式 */
+        .zhan-item {
+            min-width: 280px;
+            padding: 15px;
+            box-sizing: border-box;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 1px;
-            flex: 1;
-            min-width: 300px;
         }
-        .zhan-item img{
+        
+        .zhan-item img {
             width: 100%;
-            height: 300px;
+            height: 180px;
             object-fit: cover;
+            border-radius: 4px;
         }
-        .zhan-text{
+        
+        .zhan-text {
+            text-align: center;
+            padding: 10px 0;
             font-size: 16px;
-            color: #333;
-            font-weight: 500;
-            text-align: center;
+            height: 40px;
+            overflow: hidden;
+            line-height: 20px;
         }
-        .main-content { flex: 1; }
-        .nihao{
-            text-align: center;
-            width: 100%;
-            height: 60px;
-            background-color: rgba(253, 134, 79, 0.886);
+        
+        /* 控制按钮 */
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            z-index: 10;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0;
-            padding: 0;
-            flex-shrink: 0;
         }
-        .nihao p{ margin: 0; color: #fff; }
+        
+        .prev {
+            left: 10px;
+        }
+        
+        .next {
+            right: 10px;
+        }
+        
+        /* 指示器 */
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+            gap: 8px;
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 5px 10px;
+            background-color: rgba(248, 245, 242, 0.8);
+            border-radius: 15px;
+        }
+        
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #b5410c;
+            opacity: 0.4;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-dot.active {
+            opacity: 1;
+            transform: scale(1.3);
+        }
+        
+        /* 播放/暂停按钮 */
+        .carousel-play-pause {
+            position: absolute;
+            bottom: -30px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #b5410c;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+        
+        .carousel-play-pause:hover {
+            background-color: rgba(181, 65, 12, 0.1);
+        }
 
         /* 响应式调整 */
         @media (max-width: 768px) {
@@ -524,8 +600,54 @@
                 height: 250px;
             }
             .pdf-content{
-                height: 500px;
+                height: 800px; /* 移动端PDF高度 */
             }
+            /* 小屏幕轮播控制调整 */
+            .zhan-item {
+                min-width: 220px;
+            }
+            .carousel-indicators {
+                bottom: -25px;
+                gap: 6px;
+            }
+            
+            .carousel-dot {
+                width: 8px;
+                height: 8px;
+            }
+            
+            .carousel-play-pause {
+                bottom: -25px;
+                font-size: 14px;
+            }
+        }
+
+        /* 加载指示器样式 */
+        .carousel-loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #b5410c;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        /* 版权区域 */
+        .nihao {
+            text-align: center;
+            padding: 20px;
+            background-color: #f8f5f2;
+            border-top: 2px solid #b5410c;
+            margin-top: 40px; /* 为轮播控制留出空间 */
+        }
+        
+        .nihao p {
+            color: #333;
+            font-size: 16px;
+            margin: 0;
+            height: 50px;
+            background-color: #e67e22;
         }
     </style>
 </head>
@@ -537,7 +659,7 @@
         <div class="nav">
             <div class="normal-link active" data-action="show-home" id="homeNav">首页</div>
             <div class="normal-link" data-target="school-notice" data-pdf="file/file01.pdf">学校推荐公示</div>
-            <div class="normal-link" data-target="first-prize" data-pdf="file/file02.pdf">成果获校级成果一等奖</div>
+            <div class="normal-link" data-target="first-prize" data-pdf="file/file02.pdf">获校级成果一等奖</div>
             <div class="normal-link" data-target="achievement-topic" data-pdf="file/file04.pdf">成果依托课题</div>
         </div>
         
@@ -606,98 +728,96 @@
                         <img src="images/kuai04.png" alt="快速导航4(点击打开pdf)" data-target="quick-kuai04" data-pdf="file/file20.pdf">
                     </div>
                     <div class="kuang">
-                        <img src="images/kuang01.jpg" alt="">
+                        <img src="images/kuang01.jpg" alt="主展示图片">
                     </div>
                 </div>
                 <br><br>
-
                 <!-- 装饰区域 -->
                 <div class="hong02"></div>
 
-                <!-- 成果展示区域 -->
-                <div class="zhan">
-                    <div class="zhan-item">
-                        <img src="images/zhan01.jpg" alt="">
-                        <p class="zhan-text">5.2016年广东省南粤优秀教师李晓培</p>
+                <!-- 成果展示区域（带无缝轮播效果） -->
+                <div class="zhan-container">
+                    <div class="carousel-loading">加载中...</div>
+                    <div class="zhan-track">
+                        <!-- 轮播项将通过JS动态添加 -->
                     </div>
-                    <div class="zhan-item">
-                        <img src="images/zhan02.jpg" alt="">
-                        <p class="zhan-text">6.2016年广东省高校思政课青年教师基本功...</p>
-                    </div>
-                    <div class="zhan-item">
-                        <img src="images/zhan03.jpg" alt="">
-                        <p class="zhan-text">7.2021年第二届全国高校思想政治理论课教...</p>
-                    </div>
-                    <div class="zhan-item">
-                        <img src="images/zhan04.jpg" alt="">
-                        <p class="zhan-text">8.国家社会科学基金研究高校思想政治理...</p>
-                    </div>
+                    <button class="carousel-control prev">←</button>
+                    <button class="carousel-control next">→</button>
+                    
+                    <!-- 轮播指示器 -->
+                    <div class="carousel-indicators"></div>
+                    
+                    <!-- 轮播暂停/播放按钮 -->
+                    <button class="carousel-play-pause">
+                        <span class="play-icon">▶</span>
+                        <span class="pause-icon" style="display:none;">❚❚</span>
+                    </button>
                 </div>
             </div>
 
-            <!-- PDF内容区域模板 -->
+            <!-- PDF内容区域模板 - 所有iframe均添加了zoom=100参数 -->
             <div class="pdf-content" id="school-notice">
-                <iframe src="pdfjs/web/viewer.html?file=../../file/file02.pdf#page=1"></iframe>
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file02.pdf#page=1&zoom=100"></iframe>
             </div>
             <div class="pdf-content" id="first-prize">
-                <iframe src="pdfjs/web/viewer.html?file=../../file/file03.pdf#page=1"></iframe>
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file03.pdf#page=1&zoom=100"></iframe>
             </div>
             <div class="pdf-content" id="achievement-topic">
-                <iframe src="pdfjs/web/viewer.html?file=../../file/file04.pdf#page=1"></iframe>
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file04.pdf#page=1&zoom=100"></iframe>
             </div>
             <div class="pdf-content" id="idea-result">
-                <iframe src="pdfjs/web/viewer.html?file=../../file/file11.pdf#page=1"></iframe>
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file11.pdf#page=1&zoom=100"></iframe>
             </div>
             <div class="pdf-content" id="teaching-result">
-                <iframe src="pdfjs/web/viewer.html?file=../../file/file12.pdf#page=1"></iframe>
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file12.pdf#page=1&zoom=100"></iframe>
             </div>
             <div class="pdf-content" id="research-result">
-                <iframe src="pdfjs/web/viewer.html?file=../../file/file13.pdf#page=1"></iframe>
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file13.pdf#page=1&zoom=100"></iframe>
             </div>
             <div class="pdf-content" id="practice-idea">
-                <iframe src="pdfjs/web/viewer.html?file=../../file/file14.pdf#page=1"></iframe>
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file14.pdf#page=1&zoom=100"></iframe>
             </div>
             <div class="pdf-content" id="practice-teaching">
-                <iframe src="pdfjs/web/viewer.html?file=../../file/file15.pdf#page=1"></iframe>
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file15.pdf#page=1&zoom=100"></iframe>
             </div>
             <div class="pdf-content" id="practice-research">
-                <iframe src="pdfjs/web/viewer.html?file=../../file/file16.pdf#page=1"></iframe>
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file16.pdf#page=1&zoom=100"></iframe>
             </div>
             <div class="pdf-content" id="education-effect">
-                <iframe src="pdfjs/web/viewer.html?file=../../file/file17.pdf#page=1"></iframe>
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file17.pdf#page=1&zoom=100"></iframe>
             </div>
             <div class="pdf-content" id="promotion-application">
-                <iframe src="pdfjs/web/viewer.html?file=../../file/file18.pdf#page=1"></iframe>
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file18.pdf#page=1&zoom=100"></iframe>
             </div>
             <div class="pdf-content" id="social-impact">
-                <iframe src="pdfjs/web/viewer.html?file=../../file/file19.pdf#page=1"></iframe>
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file19.pdf#page=1&zoom=100"></iframe>
             </div>
             <div class="pdf-content" id="achievement-intro">
-                <iframe src="pdfjs/web/viewer.html?file=../../file/file07.pdf#page=1"></iframe>
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file07.pdf#page=1&zoom=100"></iframe>
             </div>
             <div class="pdf-content" id="contributor-info">
-                <iframe src="pdfjs/web/viewer.html?file=../../file/file08.pdf#page=1"></iframe>
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file08.pdf#page=1&zoom=100"></iframe>
             </div>
             <div class="pdf-content" id="organization-info">
-                <iframe src="pdfjs/web/viewer.html?file=../../file/file09.pdf#page=1"></iframe>
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file09.pdf#page=1&zoom=100"></iframe>
             </div>
             <div class="pdf-content" id="recommendation-opinion">
-                <iframe src="pdfjs/web/viewer.html?file=../../file/file10.pdf#page=1"></iframe>
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file10.pdf#page=1&zoom=100"></iframe>
             </div>
             <div class="pdf-content" id="quick-viewer">
-                <iframe src="pdfjs/web/viewer.html?file=../../file/file01.pdf#page=1"></iframe>
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file01.pdf#page=1&zoom=100"></iframe>
             </div>
             <div class="pdf-content" id="quick-kuai02">
-                <iframe src="pdfjs/web/viewer.html?file=../../file/file05.pdf#page=1"></iframe>
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file05.pdf#page=1&zoom=100"></iframe>
             </div>
             <div class="pdf-content" id="quick-kuai03">
-                <iframe src="pdfjs/web/viewer.html?file=../../file/file21.pdf#page=1"></iframe>
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file21.pdf#page=1&zoom=100"></iframe>
             </div>
             <div class="pdf-content" id="quick-kuai04">
-                <iframe src="pdfjs/web/viewer.html?file=../../file/file06.pdf#page=1"></iframe>
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file06.pdf#page=1&zoom=100"></iframe>
             </div>
             <div class="pdf-content" id="special-page">
-                <iframe src="pdfjs/web/viewer.html?file=../../file/file20.pdf#page=1"></iframe>
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file20.pdf#page=1&zoom=100"></iframe>
             </div>
         </div>
     </div>
@@ -708,6 +828,13 @@
     </div>
 
     <script>
+    // 强制清理缓存
+    if (window.location.href.indexOf('nocache=true') === -1) {
+        // 添加随机参数防止缓存
+        const newUrl = window.location.href + (window.location.search ? '&' : '?') + 'nocache=true&t=' + new Date().getTime();
+        window.location.href = newUrl;
+    }
+
     // 1. 显示首页内容
     function showHome() {
         // 隐藏所有PDF内容区域
@@ -755,14 +882,7 @@
         });
     }
 
-    // 4. 设备检测函数
-    function isMobileDevice() {
-        return (typeof window.orientation !== "undefined") || 
-               (navigator.userAgent.indexOf('IEMobile') !== -1) ||
-               /Android|iPhone|iPad|iPod|BlackBerry|Opera Mini|IEMobile|Mobile/i.test(navigator.userAgent);
-    }
-
-    // 5. 下拉菜单交互
+    // 4. 下拉菜单交互
     function initDropdown(buttonId, menuId) {
         const button = document.getElementById(buttonId);
         const menu = document.getElementById(menuId);
@@ -806,7 +926,7 @@
         });
     });
 
-    // 6. 红色图片悬浮切换
+    // 5. 红色图片悬浮切换
     const hoverSwapImg = document.getElementById('hoverSwapImg');
     if (hoverSwapImg) {
         const originalImgSrc = hoverSwapImg.src;
@@ -824,7 +944,7 @@
         });
     }
 
-    // 7. 绑定导航点击事件
+    // 6. 绑定导航点击事件
     // 顶部主导航
     document.querySelectorAll('.nav .normal-link[data-target]').forEach(link => {
         link.addEventListener('click', function() {
@@ -881,10 +1001,382 @@
         });
     });
 
-    // 8. 页面加载时初始化
-    window.addEventListener('load', function() {
-        showHome();
-    });
+    // 7. 无缝轮播实现
+    function initCarousel() {
+        // 轮播数据
+        const carouselItems = [
+            {
+                img: "images/zhan01.jpg",
+                text: "1.2018年度全国高校优秀中青年思想政治理论课教师择优资助计划"
+            },
+            {
+                img: "images/zhan02.jpg",
+                text: "2.2017全国高校思想政治理论课教学标兵 李晓培"
+            },
+            {
+                img: "images/zhan03.jpg",
+                text: "3.2016年赣粤桂滇琼五省(区)高校青年教师教学基本功大赛二等奖"
+            },
+            {
+                img: "images/zhan04.jpg",
+                text: "4.教育部高校思想政治理论课教师2016年度影响力提名人物"
+            },
+            {
+                img: "images/zhan05.jpg",
+                text: "5.2016年广东省南粤优秀教师李晓培"
+            },
+            {
+                img: "images/zhan06.jpg",
+                text: "6.2016年广东省高校思政课青年教师基本功比赛一等奖"
+            },
+            {
+                img: "images/zhan07.jpg",
+                text: "7.2021年第二届全国高校思想政治理论课教学展示暨优秀课程观摩活动教学展示一等奖"
+            },
+            {
+                img: "images/zhan08.jpg",
+                text: "8.国家社会科学基金研究高校思想政治理论课专项项目"
+            },
+            {
+                img: "images/zhan09.jpg",
+                text: "9.广东省哲学社会科学规划学科共建项目"
+            },
+            {
+                img: "images/zhan10.jpg",
+                text: "10.郑景云，2021年度第二届全国高校思想政治理论课教学展示暨优秀课程观摩活动二等奖证书"
+            },
+            {
+                img: "images/zhan11.jpg",
+                text: "11.2021年教育部思想政治理论课教师研究专项结项证明"
+            },
+            {
+                img: "images/zhan12.jpg",
+                text: "12.2017年全国高职高专思想政治理论课教学能手"
+            },
+            {
+                img: "images/zhan13.jpg",
+                text: "13.课程思政研究中心"
+            },
+            {
+                img: "images/zhan14.png",
+                text: "14.第三届全国高校思想政治理论课教学展示活动二等奖"
+            },
+            {
+                img: "images/zhan15.jpg",
+                text: "15.职业院校同上一门思政课"
+            }
+        ];
+        
+        // DOM元素
+        const container = document.querySelector('.zhan-container');
+        const track = document.querySelector('.zhan-track');
+        const prevBtn = document.querySelector('.prev');
+        const nextBtn = document.querySelector('.next');
+        const indicatorsContainer = document.querySelector('.carousel-indicators');
+        const playPauseBtn = document.querySelector('.carousel-play-pause');
+        const playIcon = playPauseBtn.querySelector('.play-icon');
+        const pauseIcon = playPauseBtn.querySelector('.pause-icon');
+        const loadingIndicator = container.querySelector('.carousel-loading');
+        
+        // 隐藏加载指示器
+        if (loadingIndicator) {
+            loadingIndicator.style.display = 'none';
+        }
+        
+        // 轮播配置 - 已将间隔从3000ms调整为2000ms
+        const config = {
+            interval: 2000,  // 轮播速度加快，2秒切换一次
+            isPlaying: true
+        };
+        
+        // 轮播状态
+        let state = {
+            currentIndex: 0,
+            originalItems: carouselItems.length,
+            intervalId: null,
+            isTransitioning: false
+        };
+        
+        // 创建轮播项 - 包含首尾克隆项
+        function createCarouselItems() {
+            // 先清空轨道
+            track.innerHTML = '';
+            
+            // 克隆最后一项到开头（用于无缝过渡）
+            const lastItem = createItemElement(carouselItems[carouselItems.length - 1], true);
+            track.appendChild(lastItem);
+            
+            // 添加原始项
+            carouselItems.forEach((item, index) => {
+                const itemElement = createItemElement(item);
+                itemElement.dataset.index = index;
+                track.appendChild(itemElement);
+            });
+            
+            // 克隆第一项到末尾（用于无缝过渡）
+            const firstItem = createItemElement(carouselItems[0], true);
+            track.appendChild(firstItem);
+        }
+        
+        // 创建单个轮播项元素
+        function createItemElement(item, isClone = false) {
+            const div = document.createElement('div');
+            div.className = `zhan-item ${isClone ? 'clone' : ''}`;
+            div.innerHTML = `
+                <img src="${item.img}" alt="${item.text}">
+                <div class="zhan-text">${item.text}</div>
+            `;
+            return div;
+        }
+        
+        // 创建指示器
+        function createIndicators() {
+            indicatorsContainer.innerHTML = '';
+            
+            carouselItems.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.className = `carousel-dot ${index === 0 ? 'active' : ''}`;
+                dot.dataset.index = index;
+                
+                dot.addEventListener('click', () => {
+                    if (!state.isTransitioning) {
+                        goToSlide(index);
+                        resetAutoPlay();
+                    }
+                });
+                
+                indicatorsContainer.appendChild(dot);
+            });
+        }
+        
+        // 获取单个轮播项宽度
+        function getItemWidth() {
+            return window.innerWidth <= 768 ? 220 : 280;
+        }
+        
+        // 设置初始位置（跳过开头的克隆项）
+        function setInitialPosition() {
+            const itemWidth = getItemWidth();
+            track.style.transform = `translateX(-${itemWidth}px)`;
+        }
+        
+        // 转到指定幻灯片
+        function goToSlide(index) {
+            state.isTransitioning = true;
+            state.currentIndex = index;
+            
+            const itemWidth = getItemWidth();
+            // 计算要移动的位置（加上开头的克隆项偏移）
+            const position = -(index + 1) * itemWidth;
+            track.style.transform = `translateX(${position}px)`;
+            
+            // 更新指示器
+            updateIndicators();
+        }
+        
+        // 上一张
+        function prevSlide() {
+            state.isTransitioning = true;
+            const itemWidth = getItemWidth();
+            const position = -(state.currentIndex) * itemWidth;
+            track.style.transform = `translateX(${position}px)`;
+            state.currentIndex--;
+            
+            // 更新指示器
+            updateIndicators();
+        }
+        
+        // 下一张
+        function nextSlide() {
+            state.isTransitioning = true;
+            const itemWidth = getItemWidth();
+            const position = -(state.currentIndex + 2) * itemWidth;
+            track.style.transform = `translateX(${position}px)`;
+            state.currentIndex++;
+            
+            // 更新指示器
+            updateIndicators();
+        }
+        
+        // 更新指示器状态
+        function updateIndicators() {
+            // 计算当前可见的原始项索引
+            let currentVisibleIndex = state.currentIndex % state.originalItems;
+            if (currentVisibleIndex < 0) {
+                currentVisibleIndex = state.originalItems + currentVisibleIndex;
+            }
+            
+            // 更新指示器
+            document.querySelectorAll('.carousel-dot').forEach((dot, index) => {
+                if (index === currentVisibleIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+        
+        // 处理过渡结束
+        function handleTransitionEnd() {
+            state.isTransitioning = false;
+            
+            // 当滚动到最后一个克隆项（原第一项的克隆）
+            if (state.currentIndex === state.originalItems) {
+                // 无过渡地跳转到真实的第一项
+                track.style.transition = 'none';
+                state.currentIndex = 0;
+                const itemWidth = getItemWidth();
+                track.style.transform = `translateX(-${itemWidth}px)`;
+                
+                // 重新启用过渡效果（下一帧）
+                setTimeout(() => {
+                    track.style.transition = 'transform 0.5s ease-in-out';
+                }, 0);
+            }
+            // 当滚动到第一个克隆项（原最后一项的克隆）
+            else if (state.currentIndex === -1) {
+                // 无过渡地跳转到真实的最后一项
+                track.style.transition = 'none';
+                state.currentIndex = state.originalItems - 1;
+                const itemWidth = getItemWidth();
+                track.style.transform = `translateX(-${(state.originalItems) * itemWidth}px)`;
+                
+                // 重新启用过渡效果（下一帧）
+                setTimeout(() => {
+                    track.style.transition = 'transform 0.5s ease-in-out';
+                }, 0);
+            }
+        }
+        
+        // 开始自动播放
+        function startAutoPlay() {
+            state.intervalId = setInterval(() => {
+                if (!state.isTransitioning) {
+                    // 检查是否到达最后一个真实项
+                    if (state.currentIndex === state.originalItems - 1) {
+                        // 先过渡到末尾的克隆项
+                        nextSlide();
+                    } else {
+                        // 正常切换到下一项
+                        nextSlide();
+                    }
+                }
+            }, config.interval);
+        }
+        
+        // 重置自动播放
+        function resetAutoPlay() {
+            if (config.isPlaying) {
+                clearInterval(state.intervalId);
+                startAutoPlay();
+            }
+        }
+        
+        // 切换播放/暂停
+        function togglePlayPause() {
+            config.isPlaying = !config.isPlaying;
+            
+            if (config.isPlaying) {
+                playIcon.style.display = 'none';
+                pauseIcon.style.display = 'inline';
+                startAutoPlay();
+            } else {
+                playIcon.style.display = 'inline';
+                pauseIcon.style.display = 'none';
+                clearInterval(state.intervalId);
+            }
+        }
+        
+        // 窗口大小变化时重新计算
+        function handleResize() {
+            // 停止当前过渡
+            track.style.transition = 'none';
+            
+            // 重新计算位置
+            const itemWidth = getItemWidth();
+            const position = -(state.currentIndex + 1) * itemWidth;
+            track.style.transform = `translateX(${position}px)`;
+            
+            // 重新启用过渡
+            setTimeout(() => {
+                track.style.transition = 'transform 0.5s ease-in-out';
+            }, 0);
+        }
+        
+        // 绑定事件
+        function bindEvents() {
+            // 上一张按钮
+            prevBtn.addEventListener('click', () => {
+                if (!state.isTransitioning) {
+                    prevSlide();
+                    resetAutoPlay();
+                }
+            });
+            
+            // 下一张按钮
+            nextBtn.addEventListener('click', () => {
+                if (!state.isTransitioning) {
+                    nextSlide();
+                    resetAutoPlay();
+                }
+            });
+            
+            // 播放/暂停按钮
+            playPauseBtn.addEventListener('click', togglePlayPause);
+            
+            // 监听过渡结束事件
+            track.addEventListener('transitionend', handleTransitionEnd);
+            
+            // 窗口大小变化事件
+            window.addEventListener('resize', handleResize);
+            
+            // 触摸支持
+            let touchStartX = 0;
+            
+            container.addEventListener('touchstart', (e) => {
+                touchStartX = e.touches[0].clientX;
+                if (config.isPlaying) {
+                    clearInterval(state.intervalId);
+                    playIcon.style.display = 'inline';
+                    pauseIcon.style.display = 'none';
+                }
+            }, { passive: true });
+            
+            container.addEventListener('touchend', (e) => {
+                if (!e.changedTouches || e.changedTouches.length === 0) return;
+                
+                const touchEndX = e.changedTouches[0].clientX;
+                const touchDiff = touchStartX - touchEndX;
+                
+                if (Math.abs(touchDiff) > 50) {
+                    if (touchDiff > 0) {
+                        // 向左滑：下一张
+                        if (!state.isTransitioning) nextSlide();
+                    } else {
+                        // 向右滑：上一张
+                        if (!state.isTransitioning) prevSlide();
+                    }
+                }
+                
+                if (config.isPlaying) {
+                    resetAutoPlay();
+                    playIcon.style.display = 'none';
+                    pauseIcon.style.display = 'inline';
+                }
+            }, { passive: true });
+        }
+        
+        // 初始化轮播
+        createCarouselItems();
+        createIndicators();
+        setInitialPosition();
+        bindEvents();
+        startAutoPlay();
+    }
+
+    // 页面加载完成后初始化轮播
+    window.addEventListener('load', initCarousel);
     </script>
 </body>
 </html>
+    
