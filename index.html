@@ -30,7 +30,7 @@
         .nav {
             width: 100%;
             height: 65px;
-            background-color: #0a3d30; /* 墨绿色背景 */
+            background-color: #0a3d30;
             display: flex;
             overflow-x: auto;
             scrollbar-width: none;
@@ -39,12 +39,12 @@
         }
         .nav::-webkit-scrollbar { display: none; }
         .nav .normal-link{
-            color: white; /* 白色文字 */
+            color: white;
             text-decoration: none;
             font-size: 30px;
             font-weight: bold;
-            flex: 1; /* 平分宽度 */
-            min-width: 160px; /* 小屏幕最小宽度 */
+            flex: 1;
+            min-width: 160px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -60,16 +60,16 @@
             top: 20%;
             height: 60%;
             width: 2px;
-            background-color: rgba(255, 255, 255, 0.3); /* 白色透明分隔线 */
+            background-color: rgba(255, 255, 255, 0.3);
         }
         .nav .normal-link:last-child::after{ display: none; }
         .nav .normal-link:hover{
             color: yellow;
-            background-color: rgba(255, 255, 255, 0.2); /* 白色透明hover背景 */
+            background-color: rgba(255, 255, 255, 0.2);
         }
         .nav .normal-link.active{
             color: yellow;
-            background-color: rgba(255, 255, 255, 0.3); /* 白色透明active背景 */
+            background-color: rgba(255, 255, 255, 0.3);
         }
 
         /* 佐证材料导航栏 */
@@ -449,7 +449,7 @@
             background-repeat: no-repeat;
         }
 
-        /* 成果展示轮播 - 无卡顿即时响应 */
+        /* 成果展示轮播 - 核心性能优化 */
         .zhan-container {
             position: relative;
             margin-top: 15px;
@@ -462,8 +462,9 @@
         }
         .zhan-track {
             display: flex;
-            transition: transform 0.5s ease-in-out;
-            will-change: transform;
+            transform: translateZ(0); /* 触发GPU加速 */
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform; /* 告诉浏览器提前准备动画 */
         }
         .zhan-item {
             min-width: 280px;
@@ -473,14 +474,14 @@
             flex-direction: column;
             align-items: center;
             z-index: 1;
-            transform: scale(1);
+            transform: scale(1) translateZ(0); /* 触发GPU加速 */
             filter: drop-shadow(0 0 0 rgba(0,0,0,0));
-            transition: transform 0.05s, filter 0.05s;
+            transition: transform 0.2s ease, filter 0.2s ease;
             will-change: transform, filter, z-index;
-            cursor: pointer; /* 增加鼠标指针提示，表明可点击 */
+            cursor: pointer;
         }
         .zhan-item:hover {
-            transform: scale(1.1);
+            transform: scale(1.1) translateZ(0);
             z-index: 10;
             filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
         }
@@ -491,6 +492,7 @@
             border-radius: 4px;
             background-color: #f1f1f1;
             backface-visibility: hidden;
+            transform: translateZ(0); /* 解决模糊问题 */
         }
         .zhan-text {
             text-align: center;
@@ -517,6 +519,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            transition: background 0.2s ease;
+        }
+        .carousel-control:hover {
+            background: rgba(0,0,0,0.7);
         }
         .prev { left: 10px; }
         .next { right: 10px; }
@@ -718,6 +724,9 @@
             </div>
 
             <!-- PDF内容区域 -->
+            <div class="pdf-content" id="evidence-main">
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file06.pdf#page=1&zoom=100"></iframe>
+            </div>
             <div class="pdf-content" id="school-notice">
                 <iframe src="pdfjs/web/viewer.html?file=../../file/file02.pdf#page=1&zoom=100"></iframe>
             </div>
@@ -731,7 +740,7 @@
                 <iframe src="pdfjs/web/viewer.html?file=../../file/file11.pdf#page=1&zoom=100"></iframe>
             </div>
             <div class="pdf-content" id="teaching-result">
-                <iframe src="pdfjs/web/viewer.html?file=../../file/file06.pdf#page=1&zoom=100"></iframe>
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file12.pdf#page=1&zoom=100"></iframe>
             </div>
             <div class="pdf-content" id="research-result">
                 <iframe src="pdfjs/web/viewer.html?file=../../file/file13.pdf#page=1&zoom=100"></iframe>
@@ -781,9 +790,8 @@
             <div class="pdf-content" id="special-page">
                 <iframe src="pdfjs/web/viewer.html?file=../../file/file20.pdf#page=1&zoom=100"></iframe>
             </div>
-            <!-- 新增file22对应的PDF容器 -->
             <div class="pdf-content" id="detail-file22">
-                <iframe src="pdfjs/web/viewer.html?file=../../file/file22.pdf#page=1&zoom=100"></iframe>
+                <iframe src="pdfjs/web/viewer.html?file=../../file/file05.pdf#page=1&zoom=100"></iframe>
             </div>
         </div>
     </div>
@@ -823,7 +831,7 @@
         resetNavigationHighlight();
     }
 
-    // 重置导航高亮状态（含标题容器）
+    // 重置导航高亮状态
     function resetNavigationHighlight() {
         document.querySelectorAll(
             '.normal-link, .evidence-link, .dropdown-btn, .dropdown-item, .sub-link, ' +
@@ -941,7 +949,7 @@
         });
     });
 
-    // 查看详情点击事件 - 跳转file22对应的容器
+    // 查看详情点击事件
     const viewDetailBtn = document.querySelector('.view-detail');
     if (viewDetailBtn) {
         viewDetailBtn.addEventListener('click', function() {
@@ -949,18 +957,18 @@
         });
     }
 
-    // 佐证材料标题点击事件：跳转file06（对应teaching-result）
+    // 佐证材料标题点击事件
     const evidenceTitleContainer = document.getElementById('evidenceTitle');
     if (evidenceTitleContainer) {
         evidenceTitleContainer.addEventListener('click', function() {
-            const targetId = 'teaching-result';
+            const targetId = 'evidence-main';
             showPdf(targetId);
             resetNavigationHighlight();
             this.classList.add('active');
         });
     }
 
-    // 推荐书标题点击事件：跳转file01（对应quick-viewer）
+    // 推荐书标题点击事件
     const subNavTitleContainer = document.getElementById('subNavTitle');
     if (subNavTitleContainer) {
         subNavTitleContainer.addEventListener('click', function() {
@@ -990,32 +998,34 @@
         { img: "images/zhan15.jpg", text: "15.职业院校同上一门思政课" }
     ];
 
-    // 预加载轮播图片
-    function preloadCarouselImages() {
+    // 预加载关键图片
+    function preloadCriticalImages(initialIndex) {
         return new Promise((resolve) => {
             let loadedCount = 0;
-            const totalImages = carouselImageList.length;
+            const startIndex = Math.max(0, initialIndex - 2);
+            const endIndex = Math.min(carouselImageList.length - 1, initialIndex + 2);
 
-            if (totalImages === 0) {
+            if (carouselImageList.length === 0) {
                 resolve();
                 return;
             }
 
-            carouselImageList.forEach(item => {
+            for (let i = startIndex; i <= endIndex; i++) {
+                const item = carouselImageList[i];
                 const img = new Image();
                 img.src = item.img;
                 
                 img.onload = img.onerror = () => {
                     loadedCount++;
-                    if (loadedCount === totalImages) {
+                    if (loadedCount >= (endIndex - startIndex + 1)) {
                         resolve();
                     }
                 };
-            });
+            }
         });
     }
 
-    // 初始化轮播 - 优化性能和响应速度（新增点击跳转详情页功能）
+    // 初始化轮播（性能优化版）
     function initCarousel() {
         const container = document.querySelector('.zhan-container');
         const track = document.querySelector('.zhan-track');
@@ -1027,12 +1037,10 @@
         const pauseIcon = playPauseBtn.querySelector('.pause-icon');
         const loadingIndicator = container.querySelector('.carousel-loading');
         
-        if (loadingIndicator) {
-            loadingIndicator.style.display = 'none';
-        }
-        
+        // 配置参数
         const config = {
-            interval: 3000,
+            interval: 1800, // 进一步缩短到1.8秒切换一次
+            transitionDuration: 350, // 过渡动画缩短到350ms
             isPlaying: true,
             wasPlaying: false
         };
@@ -1041,30 +1049,29 @@
             currentIndex: 0,
             originalItems: carouselImageList.length,
             intervalId: null,
-            isTransitioning: false
+            isTransitioning: false,
+            lastTransitionTime: 0 // 记录上次过渡时间，避免快速连续点击
         };
 
-        // 创建轮播项（新增点击跳转详情页逻辑，传递当前项索引）
+        // 创建轮播项
         function createItemElement(item, index, isClone = false) {
             const div = document.createElement('div');
             div.className = `zhan-item ${isClone ? 'clone' : ''}`;
-            // 非克隆项点击跳转详情页，携带索引参数
             if (!isClone) {
                 div.onclick = function() {
                     window.location.href = `detail-page.html?index=${index}`;
                 };
             }
             div.innerHTML = `
-                <img src="${item.img}" alt="${item.text}" loading="eager">
+                <img src="${item.img}" alt="${item.text}" loading="lazy" width="280" height="180">
                 <div class="zhan-text">${item.text}</div>
             `;
             return div;
         }
 
-        // 创建轮播项 - 传递index参数
+        // 创建轮播项（含克隆项）
         function createCarouselItems() {
             const fragment = document.createDocumentFragment();
-            // 真实项：传递索引
             carouselImageList.forEach((item, index) => {
                 const itemElement = createItemElement(item, index);
                 itemElement.dataset.index = index;
@@ -1072,8 +1079,7 @@
                 itemElement.addEventListener('mouseleave', resumeOnHover);
                 fragment.appendChild(itemElement);
             });
-            // 克隆项：传递对应原项索引（0、1、2）
-            for (let i = 0; i < 3 && i < state.originalItems; i++) {
+            for (let i = 0; i < 5 && i < state.originalItems; i++) {
                 const clone = createItemElement(carouselImageList[i], i, true);
                 clone.classList.add('clone');
                 clone.addEventListener('mouseenter', pauseOnHover);
@@ -1083,7 +1089,7 @@
             track.appendChild(fragment);
         }
         
-        // 悬停暂停 - 无延迟
+        // 悬停暂停轮播
         function pauseOnHover() {
             if (config.isPlaying) {
                 config.wasPlaying = true;
@@ -1094,7 +1100,7 @@
             }
         }
         
-        // 离开恢复 - 无延迟
+        // 离开恢复轮播
         function resumeOnHover() {
             if (config.wasPlaying) {
                 startAutoPlay();
@@ -1114,9 +1120,12 @@
                 dot.dataset.index = index;
                 
                 dot.addEventListener('click', () => {
-                    if (!state.isTransitioning) {
+                    const now = Date.now();
+                    // 防止快速点击
+                    if (!state.isTransitioning && now - state.lastTransitionTime > config.transitionDuration) {
                         goToSlide(index);
                         resetAutoPlay();
+                        state.lastTransitionTime = now;
                     }
                 });
                 
@@ -1130,14 +1139,14 @@
             return window.innerWidth <= 768 ? 220 : 280;
         }
         
-        // 设置初始位置
+        // 设置轮播初始位置
         function setInitialPosition() {
             const itemWidth = getItemWidth();
             track.style.transform = `translateX(0)`;
-            track.offsetHeight;
+            track.offsetHeight; // 触发重绘
         }
         
-        // 跳转到指定轮播项
+        // 跳转到指定轮播项 - 增加节流控制
         function goToSlide(index) {
             if (state.isTransitioning) return;
             state.isTransitioning = true;
@@ -1148,25 +1157,36 @@
             
             track.style.transform = `translateX(${targetPosition}px)`;
             updateIndicators();
+            
+            // 明确设置动画完成时间
+            setTimeout(() => {
+                state.isTransitioning = false;
+                state.lastTransitionTime = Date.now();
+            }, config.transitionDuration);
         }
         
         // 上一张轮播项
         function prevSlide() {
-            if (state.isTransitioning) return;
+            const now = Date.now();
+            if (state.isTransitioning || now - state.lastTransitionTime < config.transitionDuration) return;
             
             if (state.currentIndex === 0) {
                 state.isTransitioning = true;
                 const itemWidth = getItemWidth();
                 track.style.transition = 'none';
                 track.style.transform = `translateX(-${state.originalItems * itemWidth}px)`;
-                track.offsetHeight;
+                track.offsetHeight; // 触发重绘
                 
                 setTimeout(() => {
-                    track.style.transition = 'transform 0.5s ease-in-out';
+                    track.style.transition = `transform ${config.transitionDuration}ms cubic-bezier(0.25, 0.46, 0.45, 0.94)`;
                     state.currentIndex = state.originalItems - 1;
                     track.style.transform = `translateX(-${state.currentIndex * itemWidth}px)`;
                     updateIndicators();
-                    state.isTransitioning = false;
+                    
+                    setTimeout(() => {
+                        state.isTransitioning = false;
+                        state.lastTransitionTime = Date.now();
+                    }, config.transitionDuration);
                 }, 50);
             } else {
                 goToSlide(state.currentIndex - 1);
@@ -1175,7 +1195,8 @@
         
         // 下一张轮播项
         function nextSlide() {
-            if (state.isTransitioning) return;
+            const now = Date.now();
+            if (state.isTransitioning || now - state.lastTransitionTime < config.transitionDuration) return;
             
             if (state.currentIndex === state.originalItems - 1) {
                 state.isTransitioning = true;
@@ -1189,16 +1210,17 @@
                     updateIndicators();
                     
                     setTimeout(() => {
-                        track.style.transition = 'transform 0.5s ease-in-out';
+                        track.style.transition = `transform ${config.transitionDuration}ms cubic-bezier(0.25, 0.46, 0.45, 0.94)`;
                         state.isTransitioning = false;
+                        state.lastTransitionTime = Date.now();
                     }, 50);
-                }, 500);
+                }, config.transitionDuration);
             } else {
                 goToSlide(state.currentIndex + 1);
             }
         }
         
-        // 更新指示器状态
+        // 更新指示器激活状态
         function updateIndicators() {
             document.querySelectorAll('.carousel-dot').forEach((dot, index) => {
                 dot.classList.toggle('active', index === state.currentIndex);
@@ -1214,25 +1236,34 @@
             }
         }
         
-        // 开始自动播放
+        // 开始自动播放 - 使用requestAnimationFrame优化动画性能
         function startAutoPlay() {
             if (state.intervalId) clearInterval(state.intervalId);
-            state.intervalId = setInterval(() => {
-                if (!state.isTransitioning) {
-                    nextSlide();
+            
+            let lastTime = 0;
+            function autoPlay(timestamp) {
+                if (!lastTime) lastTime = timestamp;
+                if (timestamp - lastTime >= config.interval) {
+                    if (!state.isTransitioning) {
+                        nextSlide();
+                    }
+                    lastTime = timestamp;
                 }
-            }, config.interval);
+                state.intervalId = requestAnimationFrame(autoPlay);
+            }
+            
+            state.intervalId = requestAnimationFrame(autoPlay);
         }
         
         // 重置自动播放
         function resetAutoPlay() {
             if (config.isPlaying) {
-                clearInterval(state.intervalId);
+                cancelAnimationFrame(state.intervalId);
                 startAutoPlay();
             }
         }
         
-        // 切换播放/暂停
+        // 切换播放/暂停状态
         function togglePlayPause() {
             config.isPlaying = !config.isPlaying;
             
@@ -1243,49 +1274,67 @@
             } else {
                 playIcon.style.display = 'inline';
                 pauseIcon.style.display = 'none';
-                clearInterval(state.intervalId);
+                cancelAnimationFrame(state.intervalId);
             }
         }
         
-        // 窗口 resize 处理
+        // 窗口 resize 处理 - 增加防抖
+        let resizeTimeout;
         function handleResize() {
-            if (state.isTransitioning) return;
-            
-            track.style.transition = 'none';
-            
-            const itemWidth = getItemWidth();
-            const targetPosition = -state.currentIndex * itemWidth;
-            track.style.transform = `translateX(${targetPosition}px)`;
-            
-            setTimeout(() => {
-                track.style.transition = 'transform 0.5s ease-in-out';
-            }, 100);
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                if (state.isTransitioning) return;
+                
+                track.style.transition = 'none';
+                
+                const itemWidth = getItemWidth();
+                const targetPosition = -state.currentIndex * itemWidth;
+                track.style.transform = `translateX(${targetPosition}px)`;
+                
+                setTimeout(() => {
+                    track.style.transition = `transform ${config.transitionDuration}ms cubic-bezier(0.25, 0.46, 0.45, 0.94)`;
+                }, 100);
+            }, 100); // 100ms防抖
         }
         
-        // 绑定事件
+        // 绑定轮播交互事件
         function bindEvents() {
+            // 前后按钮点击 - 增加节流
             prevBtn.addEventListener('click', () => {
-                prevSlide();
-                resetAutoPlay();
+                const now = Date.now();
+                if (now - state.lastTransitionTime > config.transitionDuration) {
+                    prevSlide();
+                    resetAutoPlay();
+                    state.lastTransitionTime = now;
+                }
             });
             
             nextBtn.addEventListener('click', () => {
-                nextSlide();
-                resetAutoPlay();
+                const now = Date.now();
+                if (now - state.lastTransitionTime > config.transitionDuration) {
+                    nextSlide();
+                    resetAutoPlay();
+                    state.lastTransitionTime = now;
+                }
             });
             
+            // 播放/暂停按钮点击
             playPauseBtn.addEventListener('click', togglePlayPause);
             
+            // 过渡结束事件
             track.addEventListener('transitionend', handleTransitionEnd);
             
+            // 窗口 resize 事件
             window.addEventListener('resize', handleResize);
             
-            // 触摸支持
+            // 触摸滑动支持
             let touchStartX = 0;
+            let touchStartTime = 0;
             container.addEventListener('touchstart', (e) => {
                 touchStartX = e.touches[0].clientX;
+                touchStartTime = Date.now();
                 if (config.isPlaying) {
-                    clearInterval(state.intervalId);
+                    cancelAnimationFrame(state.intervalId);
                     playIcon.style.display = 'inline';
                     pauseIcon.style.display = 'none';
                 }
@@ -1296,16 +1345,23 @@
                 
                 const touchEndX = e.changedTouches[0].clientX;
                 const touchDiff = touchStartX - touchEndX;
+                const touchTime = Date.now() - touchStartTime;
                 
-                if (Math.abs(touchDiff) > 50) {
-                    if (touchDiff > 0) {
-                        nextSlide();
-                    } else {
-                        prevSlide();
+                // 滑动判断：距离>30px且时间<500ms才触发切换
+                if (Math.abs(touchDiff) > 30 && touchTime < 500) {
+                    const now = Date.now();
+                    if (now - state.lastTransitionTime > config.transitionDuration) {
+                        if (touchDiff > 0) {
+                            nextSlide();
+                        } else {
+                            prevSlide();
+                        }
+                        resetAutoPlay();
+                        state.lastTransitionTime = now;
                     }
-                    resetAutoPlay();
                 }
                 
+                // 恢复自动播放
                 if (config.isPlaying) {
                     startAutoPlay();
                     playIcon.style.display = 'none';
@@ -1315,17 +1371,24 @@
         }
         
         // 初始化流程
-        createCarouselItems();
-        createIndicators();
-        setInitialPosition();
-        bindEvents();
-        startAutoPlay();
+        preloadCriticalImages(state.currentIndex).then(() => {
+            if (loadingIndicator) {
+                loadingIndicator.style.display = 'none';
+            }
+            createCarouselItems();
+            createIndicators();
+            setInitialPosition();
+            bindEvents();
+            startAutoPlay();
+        });
     }
 
     // 页面加载完成后初始化轮播
-    window.addEventListener('load', async () => {
-        await preloadCarouselImages();
-        requestAnimationFrame(initCarousel);
+    window.addEventListener('load', () => {
+        // 使用requestAnimationFrame确保DOM渲染完成后再初始化
+        requestAnimationFrame(() => {
+            initCarousel();
+        });
     });
     </script>
 </body>
